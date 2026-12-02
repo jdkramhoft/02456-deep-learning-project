@@ -1,0 +1,8 @@
+model,parameters,validation_loss,test_loss
+Uniform guess (21 tokens),0,3.045,3.045
+"MLP, context 3",11927,2.36,2.353
+"MLP, context 32",113815,1.664,1.652
+transformer_small (d=128),419223,1.661,1.686
+transformer_medium (d=256),3204375,1.502,1.51
+transformer_large (d=512),19000000,1.513,1.509
+transformer_medium + label,3205399,1.519,1.533

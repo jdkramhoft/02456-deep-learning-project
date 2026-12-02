@@ -1,0 +1,13 @@
+gamma,n,head_says_target,backbone
+0.0,64,0.421875,transformer_large
+0.5,64,0.828125,transformer_large
+1.0,64,0.96875,transformer_large
+2.0,64,1.0,transformer_large
+4.0,64,1.0,transformer_large
+8.0,64,1.0,transformer_large
+0.0,64,0.359375,transformer_medium
+0.5,64,0.765625,transformer_medium
+1.0,64,0.984375,transformer_medium
+2.0,64,1.0,transformer_medium
+4.0,64,1.0,transformer_medium
+8.0,64,1.0,transformer_medium

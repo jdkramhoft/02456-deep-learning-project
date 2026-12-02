@@ -1,0 +1,19 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Model & $d$ & Heads & Blocks & FFN & Dropout & Weight decay & LR & Label drop. & Params & Best epoch & Val. loss \\
+\midrule
+transformer\_small & 128 & 4 & 2 & 512 & 0.2 & 0.01 & 1e-3 & -- & 419\,223 & 42 of 48 & 1.66 \\
+transformer\_medium & 256 & 4 & 4 & 1024 & 0.3 & 0.1 & 5e-4 & -- & 3\,204\,375 & 47 of 53 & 1.50 \\
+transformer\_large & 512 & 8 & 6 & 2048 & 0.3 & 0$^{\dagger}$ & 3e-4$^{\dagger}$ & -- & $\sim$19\,000\,000 & n/a & 1.51 \\
+transformer\_medium + label & 256 & 4 & 4 & 1024 & 0.3 & 0.1 & 5e-4 & 0.15 & 3\,205\,399 & 29 of 35 & 1.52 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}{\footnotesize $^{\dagger}$ Defaults of \texttt{train\_transformer.py}, which reproduce the original large model; its epoch counts were not recorded.}
+\caption{Hyperparameters of the transformers. The small, medium and conditional models were trained with AdamW, batch size 32 and early stopping on the validation loss with patience 5 (the best-validation weights are kept); the conditional model drops the family label with probability 0.15 and early-stops on the mean of the loss with and without the label. transformer\_large was trained by the team ($^{\dagger}$).}
+\label{tab:hyperparameters}
+\end{table}

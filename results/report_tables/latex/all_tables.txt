@@ -1,0 +1,175 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Parameters & Val. loss & Test loss \\
+\midrule
+Uniform guess (21 tokens) & -- & 3.04 & 3.04 \\
+MLP, context 3 & 11\,927 & 2.36 & 2.35 \\
+MLP, context 32 & 113\,815 & 1.66 & 1.65 \\
+transformer\_small (d=128) & 419\,223 & 1.66 & 1.69 \\
+transformer\_medium (d=256) & 3\,204\,375 & 1.50 & 1.51 \\
+transformer\_large (d=512) & $\sim$19\,M & 1.51 & 1.51 \\
+transformer\_medium + label & 3\,205\,399 & 1.52 & 1.53 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-entropy loss per token (nats, lower is better) of every model on the validation and test sets. A uniform guess over the 21 tokens gives $\ln 21 = 3.04$. The last row is the conditional model evaluated with the true family label.}
+\label{tab:model_losses}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Model & $d$ & Heads & Blocks & FFN & Dropout & Weight decay & LR & Label drop. & Params & Best epoch & Val. loss \\
+\midrule
+transformer\_small & 128 & 4 & 2 & 512 & 0.2 & 0.01 & 1e-3 & -- & 419\,223 & 42 of 48 & 1.66 \\
+transformer\_medium & 256 & 4 & 4 & 1024 & 0.3 & 0.1 & 5e-4 & -- & 3\,204\,375 & 47 of 53 & 1.50 \\
+transformer\_large & 512 & 8 & 6 & 2048 & 0.3 & 0$^{\dagger}$ & 3e-4$^{\dagger}$ & -- & $\sim$19\,000\,000 & n/a & 1.51 \\
+transformer\_medium + label & 256 & 4 & 4 & 1024 & 0.3 & 0.1 & 5e-4 & 0.15 & 3\,205\,399 & 29 of 35 & 1.52 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}{\footnotesize $^{\dagger}$ Defaults of \texttt{train\_transformer.py}, which reproduce the original large model; its epoch counts were not recorded.}
+\caption{Hyperparameters of the transformers. The small, medium and conditional models were trained with AdamW, batch size 32 and early stopping on the validation loss with patience 5 (the best-validation weights are kept); the conditional model drops the family label with probability 0.15 and early-stops on the mean of the loss with and without the label. transformer\_large was trained by the team ($^{\dagger}$).}
+\label{tab:hyperparameters}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Residues seen & transformer\_large & transformer\_medium & Test proteins ($n$) \\
+\midrule
+0 & 0.33 & 0.33 & 2001 \\
+1 & 0.33 & 0.33 & 2001 \\
+2 & 0.56 & 0.56 & 2001 \\
+5 & 0.78 & 0.77 & 2001 \\
+10 & 0.89 & 0.88 & 2001 \\
+20 & 0.96 & 0.94 & 2001 \\
+50 & 0.99 & 0.98 & 2001 \\
+100 & 0.99 & 1.00 & 339 \\
+\bottomrule
+\end{tabular}
+\caption{Test accuracy of the family head against the number of residues it has seen, for the head on transformer\_large and on transformer\_medium. Chance is 0.33. The last column is the number of test proteins that are at least that long.}
+\label{tab:head_accuracy}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$\gamma$ & Guiding head says HU (\%) & Median identity & Mean length & pLDDT (mean $\pm$ SE) & pLDDT $<70$ (\%) \\
+\midrule
+0 & 33.6 & 0.72 & 93.5 & 87.6 $\pm$ 0.7 & 5.5 \\
+0.25 & 64.1 & 0.76 & 94.3 & 87.2 $\pm$ 0.7 & 7.8 \\
+0.5 & 84.0 & 0.78 & 94.6 & 87.1 $\pm$ 0.7 & 7.4 \\
+0.75 & 93.4 & 0.78 & 94.7 & 85.9 $\pm$ 0.9 & 10.2 \\
+1 & 98.0 & 0.78 & 94.1 & 86.9 $\pm$ 0.8 & 7.8 \\
+1.5 & 99.2 & 0.80 & 93.1 & 89.3 $\pm$ 0.6 & 4.3 \\
+2 & 99.6 & 0.80 & 92.4 & 91.1 $\pm$ 0.3 & 1.2 \\
+2.5 & 100.0 & 0.79 & 92.0 & 91.6 $\pm$ 0.2 & 0.0 \\
+3 & 100.0 & 0.79 & 91.9 & 91.7 $\pm$ 0.2 & 0.4 \\
+4 & 100.0 & 0.79 & 91.4 & 92.2 $\pm$ 0.1 & 0.0 \\
+5 & 100.0 & 0.78 & 91.3 & 91.9 $\pm$ 0.2 & 0.4 \\
+6 & 100.0 & 0.79 & 91.1 & 91.8 $\pm$ 0.3 & 0.8 \\
+7 & 100.0 & 0.78 & 91.7 & 90.5 $\pm$ 0.6 & 3.5 \\
+8 & 100.0 & 0.76 & 94.9 & 86.8 $\pm$ 0.9 & 9.8 \\
+12 & 100.0 & 0.72 & 96.6 & 80.9 $\pm$ 1.2 & 20.7 \\
+16 & 100.0 & 0.69 & 97.1 & 80.9 $\pm$ 1.2 & 22.3 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Classifier guidance toward HU with transformer\_medium, 256 sequences per $\gamma$. ``Guiding head'' is the head that steered the sampling (so this column is optimistic). SE: standard error of the mean pLDDT.}
+\label{tab:classifier_guidance}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$w$ & Judge says HU (\%) & Median identity & Mean length & pLDDT (mean $\pm$ SE) & pLDDT $<70$ (\%) \\
+\midrule
+-1 & 67.2 & 0.75 & 93.5 & 87.7 $\pm$ 0.7 & 5.9 \\
+-0.5 & 91.8 & 0.77 & 95.0 & 86.0 $\pm$ 0.8 & 9.8 \\
+0 & 99.6 & 0.79 & 93.7 & 90.2 $\pm$ 0.3 & 1.6 \\
+0.5 & 100.0 & 0.80 & 93.1 & 90.8 $\pm$ 0.3 & 0.8 \\
+1 & 100.0 & 0.81 & 92.5 & 91.3 $\pm$ 0.3 & 0.8 \\
+2 & 100.0 & 0.80 & 92.7 & 91.0 $\pm$ 0.3 & 1.6 \\
+4 & 100.0 & 0.79 & 91.2 & 90.6 $\pm$ 0.4 & 3.1 \\
+6 & 98.8 & 0.72 & 90.0 & 85.8 $\pm$ 0.9 & 12.9 \\
+8 & 98.4 & 0.58 & 86.0 & 80.6 $\pm$ 1.1 & 24.2 \\
+12 & 96.5 & 0.30 & 66.6 & 73.3 $\pm$ 1.1 & 35.5 \\
+16 & 94.5 & 0.23 & 52.4 & 67.0 $\pm$ 0.9 & 52.3 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Classifier-free guidance toward HU with transformer\_medium + label, 256 sequences per $w$. The judge is the family head of the unconditional transformer\_medium, which took no part in generating the samples. SE: standard error of the mean pLDDT.}
+\label{tab:classifier_free_guidance}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Control & $n$ & pLDDT (mean $\pm$ SE) & Median identity & Made from \\
+\midrule
+real proteins & 256 & 90.2 $\pm$ 0.4 & 0.70 & held-out test proteins \\
+shuffled & 256 & 40.1 $\pm$ 0.4 & 0.25 & the same proteins with the residues shuffled \\
+\bottomrule
+\end{tabular}%
+}
+\caption{The two control sets (256 sequences each), folded with ESMFold. They set the scale for pLDDT and for identity to the training set.}
+\label{tab:controls}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Samples from & $n$ & Median identity & pLDDT (mean) \\
+\midrule
+MLP ctx 3 & 40 & 0.24 & 48.1 \\
+MLP ctx 32 (inferred) & 40 & 0.31 & 58.9 \\
+transformer\_large, T=1 & 40 & 0.79 & 87.1 \\
+transformer\_large, T=2 & 20 & 0.27 & 48.6 \\
+transformer\_large, T=0.5 & 40 & 0.94 & 90.6 \\
+real proteins (control) & 256 & 0.70 & 90.2 \\
+shuffled (control) & 256 & 0.25 & 40.1 \\
+\bottomrule
+\end{tabular}
+\caption{Samples from the unguided models (MLPs and transformer\_large at three sampling temperatures $T$) next to the two controls: median identity to the nearest training protein and mean ESMFold pLDDT. Set sizes are 20 to 40, so these numbers are rough.}
+\label{tab:earlier_samples}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Backbone & $\gamma$ & Guiding head says HU (\%) & Median identity & Mean length \\
+\midrule
+transformer\_large & 0 & 42.2 & 0.80 & 93.0 \\
+transformer\_large & 0.5 & 82.8 & 0.79 & 94.4 \\
+transformer\_large & 1 & 96.9 & 0.83 & 95.0 \\
+transformer\_large & 2 & 100.0 & 0.83 & 92.3 \\
+transformer\_large & 4 & 100.0 & 0.83 & 91.1 \\
+transformer\_large & 8 & 100.0 & 0.80 & 94.0 \\
+transformer\_medium & 0 & 35.9 & 0.81 & 92.7 \\
+transformer\_medium & 0.5 & 76.6 & 0.76 & 95.9 \\
+transformer\_medium & 1 & 98.4 & 0.81 & 93.7 \\
+transformer\_medium & 2 & 100.0 & 0.79 & 92.4 \\
+transformer\_medium & 4 & 100.0 & 0.79 & 90.9 \\
+transformer\_medium & 8 & 100.0 & 0.77 & 93.2 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Classifier guidance toward HU on two backbones, 64 sequences per $\gamma$ (the first sweep, before the 256-sample runs).}
+\label{tab:guidance_both_backbones}
+\end{table}

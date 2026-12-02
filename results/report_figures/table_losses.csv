@@ -1,0 +1,7 @@
+model,val_loss,test_loss,parameters
+Uniform guess (21 tokens),3.0445,3.0445,0
+"MLP, context 3",2.3597,2.3534,11927
+"MLP, context 32",1.6639,1.6521,113815
+transformer_small (d=128),1.6607,1.6857,419223
+transformer_medium (d=256),1.5024,1.5095,3204375
+transformer_large (d=512),1.5132,1.5089,19000000

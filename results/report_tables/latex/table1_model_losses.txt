@@ -1,0 +1,19 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Parameters & Val. loss & Test loss \\
+\midrule
+Uniform guess (21 tokens) & -- & 3.04 & 3.04 \\
+MLP, context 3 & 11\,927 & 2.36 & 2.35 \\
+MLP, context 32 & 113\,815 & 1.66 & 1.65 \\
+transformer\_small (d=128) & 419\,223 & 1.66 & 1.69 \\
+transformer\_medium (d=256) & 3\,204\,375 & 1.50 & 1.51 \\
+transformer\_large (d=512) & $\sim$19\,M & 1.51 & 1.51 \\
+transformer\_medium + label & 3\,205\,399 & 1.52 & 1.53 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-entropy loss per token (nats, lower is better) of every model on the validation and test sets. A uniform guess over the 21 tokens gives $\ln 21 = 3.04$. The last row is the conditional model evaluated with the true family label.}
+\label{tab:model_losses}
+\end{table}

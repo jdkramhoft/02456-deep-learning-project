@@ -1,0 +1,25 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$w$ & Judge says HU (\%) & Median identity & Mean length & pLDDT (mean $\pm$ SE) & pLDDT $<70$ (\%) \\
+\midrule
+-1 & 67.2 & 0.75 & 93.5 & 87.7 $\pm$ 0.7 & 5.9 \\
+-0.5 & 91.8 & 0.77 & 95.0 & 86.0 $\pm$ 0.8 & 9.8 \\
+0 & 99.6 & 0.79 & 93.7 & 90.2 $\pm$ 0.3 & 1.6 \\
+0.5 & 100.0 & 0.80 & 93.1 & 90.8 $\pm$ 0.3 & 0.8 \\
+1 & 100.0 & 0.81 & 92.5 & 91.3 $\pm$ 0.3 & 0.8 \\
+2 & 100.0 & 0.80 & 92.7 & 91.0 $\pm$ 0.3 & 1.6 \\
+4 & 100.0 & 0.79 & 91.2 & 90.6 $\pm$ 0.4 & 3.1 \\
+6 & 98.8 & 0.72 & 90.0 & 85.8 $\pm$ 0.9 & 12.9 \\
+8 & 98.4 & 0.58 & 86.0 & 80.6 $\pm$ 1.1 & 24.2 \\
+12 & 96.5 & 0.30 & 66.6 & 73.3 $\pm$ 1.1 & 35.5 \\
+16 & 94.5 & 0.23 & 52.4 & 67.0 $\pm$ 0.9 & 52.3 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Classifier-free guidance toward HU with transformer\_medium + label, 256 sequences per $w$. The judge is the family head of the unconditional transformer\_medium, which took no part in generating the samples. SE: standard error of the mean pLDDT.}
+\label{tab:classifier_free_guidance}
+\end{table}
