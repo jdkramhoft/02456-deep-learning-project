@@ -2,7 +2,9 @@ import torch
 from torch import nn
 from protgen import data
 
-# just using values close to the defaults of https://docs.pytorch.org/docs/2.15/generated/torch.nn.Transformer.html
+# started with values close to the defaults of https://docs.pytorch.org/docs/2.15/generated/torch.nn.Transformer.html
+# went down after experimentation described in report
+
 MODEL_DIMENSIONS = 256
 ATTENTION_HEADS_PER_BLOCK = 4
 NUMBER_OF_BLOCKS = 4
