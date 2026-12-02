@@ -251,3 +251,15 @@ tests/
 .DS_Store
 
 .vscode/
+
+# latest  work (checkpoints and results are tracked on purpose)
+!checkpoints/*.pt
+!results/classifier/
+!results/classifier_small_b/
+!results/classifier_guidance_family_share.csv
+!results/lm/
+!results/report_figures/
+!results/report_tables/
+!results/eval/
+!results/classifier_final/
+
