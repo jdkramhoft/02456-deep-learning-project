@@ -4,10 +4,16 @@ from torch.utils.data import Dataset, DataLoader
 
 # Constants for the dataset and model
 FAMILIES = ("AcyP", "HPr", "HU")
-AA = "ACDEFGHIKLMNPQRSTVWY"
-special_tokens = ["<PAD>", "<BOS>", "<EOS>"]
-total_tokens = list(special_tokens) + list(AA)
+AMINO_ACIDS = "ACDEFGHIKLMNPQRSTVWY"
+SPECIAL_TOKENS = ["<PAD>", "<BOS>", "<EOS>"]
+ALL_TOKENS = list(SPECIAL_TOKENS) + list(AMINO_ACIDS)
 IGNORE_INDEX = -1  # what F.cross_entropy(ignore_index=...) must be given for the generative task
+
+VOCABULARY = dict(zip(ALL_TOKENS, range(len(ALL_TOKENS))))
+VOCABULARY_SIZE = len(VOCABULARY)
+FAMILY_TO_INDEX = dict(zip(FAMILIES, range(len(FAMILIES))))
+
+MAX_DATA_LENGTH = 127 + 2 #Longest sequence + <BOS> / <EOS>
 
 class ProteinDataset(Dataset):
     """
@@ -33,13 +39,8 @@ class ProteinDataset(Dataset):
     """
 
     def __init__(self, path_to_data):
-        # Set token and family mappings
-        self.vocab = dict(zip(total_tokens, range(len(total_tokens))))
-        self.fam_to_idx = dict(zip(FAMILIES, range(len(FAMILIES))))
-
         # Load raw CSV files
         self.df = pd.read_csv(path_to_data)
-        self.max_length = 127 + 2    #Longest sequence + <BOS> / <EOS>
 
         self.tokens, self.tokens_shifted, self.labels, self.lengths = [], [], [], []
         # encode proteins and familiy
@@ -50,7 +51,7 @@ class ProteinDataset(Dataset):
             # Append to lists
             self.tokens.append(tokens)
             self.tokens_shifted.append(shifted_tokens)
-            self.labels.append(self.fam_to_idx[label])
+            self.labels.append(FAMILY_TO_INDEX[label])
             self.lengths.append(length)
 
         self.tokens = torch.stack(self.tokens)
@@ -59,14 +60,14 @@ class ProteinDataset(Dataset):
 
     def encode(self, sequence):
         """Convert a string of residues to a tensor of token ids."""
-        tokens = [self.vocab[residue] for residue in sequence]
+        tokens = [VOCABULARY[residue] for residue in sequence]
         # Integer ids: nn.Embedding and F.cross_entropy both refuse a float tensor. <PAD> is id 0,
         # so the zeros are already the padding and only <BOS>/<EOS>/the residues are written in.
-        x = torch.zeros(self.max_length, dtype=torch.long)
+        x = torch.zeros(MAX_DATA_LENGTH, dtype=torch.long)
         # Add <BOS> and <EOS> tokens
-        x[0] = self.vocab["<BOS>"]
+        x[0] = VOCABULARY["<BOS>"]
         x[1:len(tokens)+1] = torch.tensor(tokens, dtype=torch.long)
-        x[len(tokens)+1] = self.vocab["<EOS>"]
+        x[len(tokens)+1] = VOCABULARY["<EOS>"]
         return x
 
     def decode(self, tokens):
@@ -75,8 +76,8 @@ class ProteinDataset(Dataset):
         Only the 20 residues have a character: <BOS>, <EOS>, <PAD> and the IGNORE_INDEX of a
         shifted target are dropped, so decoding either x or x_shifted gives the protein back.
         """
-        idx_to_vocab = {index: token for token, index in self.vocab.items()}
-        residues = set(AA)
+        idx_to_vocab = {index: token for token, index in VOCABULARY.items()}
+        residues = set(AMINO_ACIDS)
         return "".join(idx_to_vocab[int(token)] for token in tokens
                        if idx_to_vocab.get(int(token)) in residues)
 
@@ -85,11 +86,6 @@ class ProteinDataset(Dataset):
         shifted_tokens = torch.ones_like(tokens) * IGNORE_INDEX
         shifted_tokens[:length + 1] = tokens[1:length + 2] 
         return shifted_tokens
-
-    @property
-    def vocab_size(self):
-        """Size of a model's embedding table and output layer."""
-        return len(self.vocab)
 
     def __len__(self):
         return len(self.tokens)
@@ -102,4 +98,5 @@ class ProteinDataset(Dataset):
         return x, x_shifted, label, length
 
     def __repr__(self):
-        return f"ProteinDataset(num_samples={len(self)}, vocab_size={self.vocab_size}, num_classes={len(self.fam_to_idx)}, max_length={self.max_length})"
+        # Yes this format is a bit unconventional, no one cares, just keep it like this
+        return f"ProteinDataset(number of samples = {len(self)}, vocabulary size = {VOCABULARY_SIZE}, number of classes = {len(FAMILY_TO_INDEX)}, max data length (hardcoded) = {MAX_DATA_LENGTH})"

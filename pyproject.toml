@@ -15,7 +15,6 @@ requires-python = ">=3.13"
 dependencies = [
     "biotite>=1.7.1",
     "hydra-core>=1.3.8",
-    "ipykernel>=7.3.0",   # not imported anywhere: it is the kernel that runs notebooks/
     "matplotlib>=3.11.2",
     "pandas>=3.0.6",
     "torch>=2.14.0",
@@ -46,8 +45,14 @@ override-dependencies = ["triton ; python_version < '3.0'"]
 
 link-mode = "copy"
 
+# we don't care about splitting dependencies up into groups for this project
+# just have them all easily available in 'uv sync'
+default-groups = "all"
+
 [tool.uv.sources]
-torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux'" }]
+# updated this for cuda support on windows
+# if you uv sync now from windows and don't have an nvidia gpu, you will get bloated files but it should still work on cpu
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
 
 [[tool.uv.index]]
 name = "pytorch-cu126"
