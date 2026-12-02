@@ -1,0 +1,19 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Samples from & $n$ & Median identity & pLDDT (mean) \\
+\midrule
+MLP ctx 3 & 40 & 0.24 & 48.1 \\
+MLP ctx 32 (inferred) & 40 & 0.31 & 58.9 \\
+transformer\_large, T=1 & 40 & 0.79 & 87.1 \\
+transformer\_large, T=2 & 20 & 0.27 & 48.6 \\
+transformer\_large, T=0.5 & 40 & 0.94 & 90.6 \\
+real proteins (control) & 256 & 0.70 & 90.2 \\
+shuffled (control) & 256 & 0.25 & 40.1 \\
+\bottomrule
+\end{tabular}
+\caption{Samples from the unguided models (MLPs and transformer\_large at three sampling temperatures $T$) next to the two controls: median identity to the nearest training protein and mean ESMFold pLDDT. Set sizes are 20 to 40, so these numbers are rough.}
+\label{tab:earlier_samples}
+\end{table}

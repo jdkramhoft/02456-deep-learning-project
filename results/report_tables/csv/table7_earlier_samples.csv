@@ -1,0 +1,8 @@
+samples_from,n,median_nearest_identity,mean_plddt
+MLP ctx 3,40,0.245,48.1
+MLP ctx 32 (inferred),40,0.31,58.9
+"transformer_large, T=1",40,0.787,87.1
+"transformer_large, T=2",20,0.266,48.6
+"transformer_large, T=0.5",40,0.937,90.6
+real proteins (control),256,0.699,90.2
+shuffled (control),256,0.25,40.1

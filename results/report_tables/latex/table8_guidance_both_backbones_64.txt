@@ -1,0 +1,26 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Backbone & $\gamma$ & Guiding head says HU (\%) & Median identity & Mean length \\
+\midrule
+transformer\_large & 0 & 42.2 & 0.80 & 93.0 \\
+transformer\_large & 0.5 & 82.8 & 0.79 & 94.4 \\
+transformer\_large & 1 & 96.9 & 0.83 & 95.0 \\
+transformer\_large & 2 & 100.0 & 0.83 & 92.3 \\
+transformer\_large & 4 & 100.0 & 0.83 & 91.1 \\
+transformer\_large & 8 & 100.0 & 0.80 & 94.0 \\
+transformer\_medium & 0 & 35.9 & 0.81 & 92.7 \\
+transformer\_medium & 0.5 & 76.6 & 0.76 & 95.9 \\
+transformer\_medium & 1 & 98.4 & 0.81 & 93.7 \\
+transformer\_medium & 2 & 100.0 & 0.79 & 92.4 \\
+transformer\_medium & 4 & 100.0 & 0.79 & 90.9 \\
+transformer\_medium & 8 & 100.0 & 0.77 & 93.2 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Classifier guidance toward HU on two backbones, 64 sequences per $\gamma$ (the first sweep, before the 256-sample runs).}
+\label{tab:guidance_both_backbones}
+\end{table}

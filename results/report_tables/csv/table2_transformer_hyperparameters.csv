@@ -1,0 +1,5 @@
+model,d_model,heads,blocks,ffn,dropout,weight_decay,learning_rate,label_dropout,parameters,best_epoch_of_run,validation_loss
+transformer_small,128,4,2,512,0.2,0.01,1e-3,--,419223,42 of 48,1.661
+transformer_medium,256,4,4,1024,0.3,0.1,5e-4,--,3204375,47 of 53,1.502
+transformer_large,512,8,6,2048,0.3,0,3e-4,--,~19000000,n/a,1.513
+transformer_medium + label,256,4,4,1024,0.3,0.1,5e-4,0.15,3205399,29 of 35,1.519

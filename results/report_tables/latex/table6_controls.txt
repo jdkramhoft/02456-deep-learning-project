@@ -1,0 +1,16 @@
+% Needs \usepackage{booktabs, float, graphicx} in the preamble.
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Control & $n$ & pLDDT (mean $\pm$ SE) & Median identity & Made from \\
+\midrule
+real proteins & 256 & 90.2 $\pm$ 0.4 & 0.70 & held-out test proteins \\
+shuffled & 256 & 40.1 $\pm$ 0.4 & 0.25 & the same proteins with the residues shuffled \\
+\bottomrule
+\end{tabular}%
+}
+\caption{The two control sets (256 sequences each), folded with ESMFold. They set the scale for pLDDT and for identity to the training set.}
+\label{tab:controls}
+\end{table}
