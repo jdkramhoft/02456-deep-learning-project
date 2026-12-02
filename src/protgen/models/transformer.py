@@ -9,6 +9,27 @@ NUMBER_OF_BLOCKS = 4
 HIDDEN_LAYER_SIZE = 1024
 DROPOUT = 0.3
 
+"""
+Transformer large
+
+MODEL_DIMENSIONS = 512
+ATTENTION_HEADS_PER_BLOCK = 8
+NUMBER_OF_BLOCKS = 6
+HIDDEN_LAYER_SIZE = 2048
+DROPOUT = 0.3
+
+"""
+
+"""
+Transformer small 
+MODEL_DIMENSIONS = 128
+ATTENTION_HEADS_PER_BLOCK = 4
+NUMBER_OF_BLOCKS = 2
+HIDDEN_LAYER_SIZE = 512
+DROPOUT = 0.3
+
+"""
+
 
 class Transformer(nn.Module):
     def __init__(self):

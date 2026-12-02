@@ -2,7 +2,7 @@ import torch
 from torch import nn
 from protgen import data
 
-#CONTEXT_SIZE = 32
+#CONTEXT_SIZE = 3
 CONTEXT_SIZE = 32
 HIDDEN_LAYER_SIZE = 128 # picked some number higher than input dimension and lower than 23^context*_size, maybe use two layers who knows
 
