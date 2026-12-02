@@ -22,12 +22,13 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-    model = Transformer().to(device)
-    weights = torch.load("medium_transformer_weights_for_classifier.pt", map_location = device, weights_only=True)
+    model = MultiLayerPerceptron().to(device)
+    weights = torch.load("mlp_32_weights.pt", map_location = device, weights_only=True)
     model.load_state_dict(weights)
     model.eval()
 
     #For clasifier:
+    """
     classifier = Transformer_Classifier().to(device)
     classifier_weights = torch.load(
         "medium_classifier_weights.pt",
@@ -36,6 +37,7 @@ def main():
     )
     classifier.load_state_dict(classifier_weights)
     classifier.eval()
+    """
 
 
     #MAIN PROTEIN GENERATION LOOP CHANGE FUNCION FOR DIFFERENT GENRATIONS!
@@ -43,13 +45,13 @@ def main():
     sequences = []
 
     for _ in range(NR_OF_SEQUENCES):
-        protein = generate_classifier_guided_protein(model, classifier)
+        protein = generate_protein(model)
         sequences.append(protein)
         print(protein)
 
     df = pd.DataFrame({"sequence": sequences})
     df.to_csv(
-        f"results/sequences/guidance_10_gen_seq_HU_with_classifier.csv",
+        f"results/sequences/mlp_context_size_32.csv",
         index=False
     )
 
