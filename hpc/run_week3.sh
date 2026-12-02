@@ -1,0 +1,56 @@
+#!/bin/sh
+#BSUB -q gpuv100
+#BSUB -J week3
+#BSUB -n 4
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 6:00
+#BSUB -R "rusage[mem=16GB]"
+#BSUB -o hpc/logs/week3.out
+#BSUB -e hpc/logs/week3.err
+
+
+
+source hpc/env.sh
+set -eu
+
+SEQ=results/sequences
+GUIDED=guided_small_b_HU_n256
+CFG=cfg_small_b_HU_n256
+
+mkdir -p checkpoints results/sequences
+
+if [ ! -f checkpoints/small_b.pt ]; then
+    uv run python src/train_transformer_configurable.py --d-model 256 --heads 4 --blocks 4 --ffn 1024 \
+        --dropout 0.3 --weight-decay 0.1 --lr 5e-4 --name small_b --seed 0
+fi
+
+if [ ! -f checkpoints/family_head_small_b.pt ]; then
+    uv run python src/train_classifier_head.py --backbone checkpoints/small_b.pt \
+        --out checkpoints/family_head_small_b.pt --results results/classifier_small_b --seed 0
+fi
+
+if [ ! -f $SEQ/$GUIDED.csv ]; then
+    uv run python src/generate_guided.py --head checkpoints/family_head_small_b.pt --target HU \
+        --gammas 0 0.5 1 2 4 8 --n 256 --batch-size 64 --seed 0 --out $SEQ/$GUIDED.csv
+fi
+
+if [ ! -f checkpoints/small_b_cfg.pt ]; then
+    uv run python src/train_transformer_configurable.py --d-model 256 --heads 4 --blocks 4 --ffn 1024         --dropout 0.3 --weight-decay 0.1 --lr 5e-4 --conditional --p-drop 0.15 --name small_b_cfg --seed 0
+fi
+
+if [ ! -f $SEQ/$CFG.csv ]; then
+    uv run python src/generate_cfg.py --model checkpoints/small_b_cfg.pt --judge-head checkpoints/family_head_small_b.pt         --target HU --ws 0 0.5 1 2 4 8 16 --n 256 --batch-size 128 --seed 0 --out $SEQ/$CFG.csv
+fi
+
+# 256 real and 256 shuffled proteins, the same size as each guided set
+if [ ! -f $SEQ/control_real.csv ]; then
+    uv run python eval/make_controls.py --num 256
+fi
+
+for name in control_real control_shuffled $GUIDED $CFG; do
+    if [ ! -f results/eval/$name/summary.csv ] || ! grep -q mean_plddt results/eval/$name/summary.csv; then
+        uv run --group eval python eval/eval.py --samples $SEQ/$name.csv --fold
+    fi
+done
+
+echo "done. Results: results/eval/*/summary.csv, results/sequences/$GUIDED.csv"
