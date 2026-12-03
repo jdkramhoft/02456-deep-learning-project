@@ -1,0 +1,47 @@
+<div id="3dmolviewer_17963141909369884"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141909369884" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141909369884 = null;
+var warn = document.getElementById("3dmolwarning_17963141909369884");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141909369884 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141909369884"),{backgroundColor:"white"});
+viewer_17963141909369884.zoomTo();
+	viewer_17963141909369884.addModel("PARENT N/A\nATOM      1  N   LEU A   1      -5.051   7.988  -9.286  1.00 69.93           N  \nATOM      2  CA  LEU A   1      -4.888   6.597  -8.876  1.00 69.50           C  \nATOM      3  C   LEU A   1      -6.139   6.088  -8.169  1.00 70.03           C  \nATOM      4  CB  LEU A   1      -3.672   6.448  -7.958  1.00 64.79           C  \nATOM      5  O   LEU A   1      -6.608   6.704  -7.209  1.00 65.83           O  \nATOM      6  CG  LEU A   1      -2.334   6.931  -8.520  1.00 61.26           C  \nATOM      7  CD1 LEU A   1      -1.288   6.999  -7.412  1.00 55.56           C  \nATOM      8  CD2 LEU A   1      -1.867   6.019  -9.648  1.00 56.62           C  \nATOM      9  N   LEU A   2      -7.063   5.958  -8.941  1.00 71.54           N  \nATOM     10  CA  LEU A   2      -8.430   5.528  -8.669  1.00 69.74           C  \nATOM     11  C   LEU A   2      -8.446   4.326  -7.731  1.00 70.12           C  \nATOM     12  CB  LEU A   2      -9.153   5.181  -9.974  1.00 65.96           C  \nATOM     13  O   LEU A   2      -7.638   3.406  -7.880  1.00 67.34           O  \nATOM     14  CG  LEU A   2     -10.592   4.681  -9.839  1.00 64.27           C  \nATOM     15  CD1 LEU A   2     -11.551   5.858  -9.696  1.00 62.24           C  \nATOM     16  CD2 LEU A   2     -10.972   3.818 -11.037  1.00 62.78           C  \nATOM     17  N   ASP A   3      -8.606   4.693  -6.092  1.00 72.19           N  \nATOM     18  CA  ASP A   3      -8.880   4.014  -4.829  1.00 70.65           C  \nATOM     19  C   ASP A   3     -10.266   3.371  -4.841  1.00 70.67           C  \nATOM     20  CB  ASP A   3      -8.764   4.992  -3.658  1.00 67.10           C  \nATOM     21  O   ASP A   3     -11.225   3.961  -5.342  1.00 68.40           O  \nATOM     22  CG  ASP A   3     -10.112   5.416  -3.104  1.00 65.73           C  \nATOM     23  OD1 ASP A   3     -11.120   4.719  -3.350  1.00 62.97           O  \nATOM     24  OD2 ASP A   3     -10.168   6.459  -2.417  1.00 65.08           O  \nATOM     25  N   CYS A   4     -10.499   2.018  -5.111  1.00 69.85           N  \nATOM     26  CA  CYS A   4     -11.523   1.007  -5.347  1.00 69.19           C  \nATOM     27  C   CYS A   4     -11.417  -0.124  -4.331  1.00 68.33           C  \nATOM     28  CB  CYS A   4     -11.406   0.445  -6.764  1.00 65.98           C  \nATOM     29  O   CYS A   4     -10.381  -0.785  -4.238  1.00 64.90           O  \nATOM     30  SG  CYS A   4     -11.776   1.650  -8.057  1.00 61.56           S  \nATOM     31  N   PHE A   5     -11.876   0.062  -2.791  1.00 69.52           N  \nATOM     32  CA  PHE A   5     -12.280  -1.012  -1.891  1.00 67.33           C  \nATOM     33  C   PHE A   5     -12.882  -0.447  -0.610  1.00 67.06           C  \nATOM     34  CB  PHE A   5     -11.087  -1.913  -1.557  1.00 63.83           C  \nATOM     35  O   PHE A   5     -12.320   0.467  -0.004  1.00 62.54           O  \nATOM     36  CG  PHE A   5     -10.764  -2.915  -2.633  1.00 61.63           C  \nATOM     37  CD1 PHE A   5     -11.420  -4.139  -2.681  1.00 57.62           C  \nATOM     38  CD2 PHE A   5      -9.804  -2.633  -3.596  1.00 58.60           C  \nATOM     39  CE1 PHE A   5     -11.124  -5.069  -3.676  1.00 56.87           C  \nATOM     40  CE2 PHE A   5      -9.502  -3.557  -4.592  1.00 57.20           C  \nATOM     41  CZ  PHE A   5     -10.162  -4.775  -4.630  1.00 55.03           C  \nATOM     42  N   ASP A   6     -14.223  -0.029  -0.281  1.00 64.97           N  \nATOM     43  CA  ASP A   6     -15.541   0.310   0.246  1.00 64.92           C  \nATOM     44  C   ASP A   6     -15.569   1.743   0.775  1.00 63.68           C  \nATOM     45  CB  ASP A   6     -15.944  -0.667   1.353  1.00 60.32           C  \nATOM     46  O   ASP A   6     -14.625   2.185   1.433  1.00 61.20           O  \nATOM     47  CG  ASP A   6     -17.449  -0.799   1.507  1.00 58.82           C  \nATOM     48  OD1 ASP A   6     -18.192  -0.468   0.558  1.00 55.66           O  \nATOM     49  OD2 ASP A   6     -17.897  -1.236   2.590  1.00 56.99           O  \nTER      50      ASP A   6\nEND\n","pdb");
+	viewer_17963141909369884.setStyle({"resi": [3]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_17963141909369884.setStyle({"resi": [1, 2, 4, 5, 6]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_17963141909369884.zoomTo();
+viewer_17963141909369884.render();
+});
+</script>

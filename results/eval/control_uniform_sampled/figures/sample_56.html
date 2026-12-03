@@ -1,0 +1,46 @@
+<div id="3dmolviewer_1796314206692325"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_1796314206692325" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_1796314206692325 = null;
+var warn = document.getElementById("3dmolwarning_1796314206692325");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_1796314206692325 = $3Dmol.createViewer(document.getElementById("3dmolviewer_1796314206692325"),{backgroundColor:"white"});
+viewer_1796314206692325.zoomTo();
+	viewer_1796314206692325.addModel("PARENT N/A\nATOM      1  N   ASP A   1     -16.275  31.279  61.670  1.00 25.79           N  \nATOM      2  CA  ASP A   1     -17.004  30.922  60.457  1.00 25.13           C  \nATOM      3  C   ASP A   1     -18.398  30.394  60.790  1.00 25.75           C  \nATOM      4  CB  ASP A   1     -16.226  29.880  59.650  1.00 25.60           C  \nATOM      5  O   ASP A   1     -19.336  30.569  60.010  1.00 25.74           O  \nATOM      6  CG  ASP A   1     -14.996  30.455  58.971  1.00 27.06           C  \nATOM      7  OD1 ASP A   1     -14.909  30.408  57.724  1.00 10.04           O  \nATOM      8  OD2 ASP A   1     -14.103  30.957  59.688  1.00 10.71           O  \nTER       9      ASP A   1\nEND\n","pdb");
+	viewer_1796314206692325.setStyle({"resi": [1]},{"cartoon": {"color": "#FF7D45"}});
+	viewer_1796314206692325.zoomTo();
+viewer_1796314206692325.render();
+});
+</script>

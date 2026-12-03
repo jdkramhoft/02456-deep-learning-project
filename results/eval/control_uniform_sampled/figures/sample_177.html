@@ -1,0 +1,47 @@
+<div id="3dmolviewer_1796314177225495"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_1796314177225495" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_1796314177225495 = null;
+var warn = document.getElementById("3dmolwarning_1796314177225495");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_1796314177225495 = $3Dmol.createViewer(document.getElementById("3dmolviewer_1796314177225495"),{backgroundColor:"white"});
+viewer_1796314177225495.zoomTo();
+	viewer_1796314177225495.addModel("PARENT N/A\nATOM      1  N   CYS A   1       0.981   5.314  -5.695  1.00 46.15           N  \nATOM      2  CA  CYS A   1       0.919   6.666  -6.237  1.00 48.96           C  \nATOM      3  C   CYS A   1       0.035   7.559  -5.374  1.00 46.32           C  \nATOM      4  CB  CYS A   1       0.391   6.645  -7.671  1.00 43.18           C  \nATOM      5  O   CYS A   1      -1.045   7.146  -4.949  1.00 45.00           O  \nATOM      6  SG  CYS A   1       1.263   7.770  -8.784  1.00 26.54           S  \nATOM      7  N   PRO A   2      -0.474   8.674  -2.250  1.00 84.95           N  \nATOM      8  CA  PRO A   2      -1.166   9.235  -1.088  1.00 84.03           C  \nATOM      9  C   PRO A   2      -2.600   8.727  -0.953  1.00 84.41           C  \nATOM     10  CB  PRO A   2      -1.143  10.741  -1.357  1.00 82.28           C  \nATOM     11  O   PRO A   2      -3.382   8.817  -1.903  1.00 79.67           O  \nATOM     12  CG  PRO A   2      -0.654  10.871  -2.763  1.00 77.94           C  \nATOM     13  CD  PRO A   2      -0.237   9.513  -3.250  1.00 83.63           C  \nATOM     14  N   PHE A   3      -1.631   6.559  -1.328  1.00 69.72           N  \nATOM     15  CA  PHE A   3      -3.027   6.459  -0.920  1.00 71.50           C  \nATOM     16  C   PHE A   3      -3.892   7.438  -1.705  1.00 67.14           C  \nATOM     17  CB  PHE A   3      -3.169   6.721   0.583  1.00 67.56           C  \nATOM     18  O   PHE A   3      -5.110   7.266  -1.792  1.00 63.04           O  \nATOM     19  CG  PHE A   3      -2.376   5.773   1.442  1.00 68.32           C  \nATOM     20  CD1 PHE A   3      -1.178   6.174   2.020  1.00 63.71           C  \nATOM     21  CD2 PHE A   3      -2.829   4.481   1.670  1.00 64.19           C  \nATOM     22  CE1 PHE A   3      -0.441   5.299   2.816  1.00 65.35           C  \nATOM     23  CE2 PHE A   3      -2.099   3.600   2.464  1.00 57.85           C  \nATOM     24  CZ  PHE A   3      -0.905   4.011   3.035  1.00 69.86           C  \nTER      25      PHE A   3\nEND\n","pdb");
+	viewer_1796314177225495.setStyle({"resi": [2, 3]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_1796314177225495.setStyle({"resi": [1]},{"cartoon": {"color": "#FF7D45"}});
+	viewer_1796314177225495.zoomTo();
+viewer_1796314177225495.render();
+});
+</script>

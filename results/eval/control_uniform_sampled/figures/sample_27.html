@@ -1,0 +1,47 @@
+<div id="3dmolviewer_17963141992439737"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141992439737" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141992439737 = null;
+var warn = document.getElementById("3dmolwarning_17963141992439737");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141992439737 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141992439737"),{backgroundColor:"white"});
+viewer_17963141992439737.zoomTo();
+	viewer_17963141992439737.addModel("PARENT N/A\nATOM      1  N   ASN A   1      -9.869   0.256   8.892  1.00 61.25           N  \nATOM      2  CA  ASN A   1     -10.759  -0.238   7.847  1.00 60.94           C  \nATOM      3  C   ASN A   1      -9.981  -0.677   6.610  1.00 61.68           C  \nATOM      4  CB  ASN A   1     -11.793   0.826   7.474  1.00 56.76           C  \nATOM      5  O   ASN A   1      -9.044   0.002   6.187  1.00 57.40           O  \nATOM      6  CG  ASN A   1     -13.187   0.481   7.957  1.00 56.11           C  \nATOM      7  ND2 ASN A   1     -14.069   1.473   7.983  1.00 54.88           N  \nATOM      8  OD1 ASN A   1     -13.470  -0.669   8.304  1.00 55.40           O  \nATOM      9  N   HIS A   2      -9.662  -1.884   6.214  1.00 67.58           N  \nATOM     10  CA  HIS A   2      -8.982  -2.496   5.078  1.00 67.84           C  \nATOM     11  C   HIS A   2      -8.971  -1.562   3.873  1.00 66.42           C  \nATOM     12  CB  HIS A   2      -9.647  -3.823   4.707  1.00 62.32           C  \nATOM     13  O   HIS A   2     -10.023  -1.262   3.305  1.00 60.27           O  \nATOM     14  CG  HIS A   2      -9.768  -4.775   5.855  1.00 60.28           C  \nATOM     15  CD2 HIS A   2      -8.951  -5.770   6.274  1.00 57.44           C  \nATOM     16  ND1 HIS A   2     -10.839  -4.763   6.721  1.00 60.51           N  \nATOM     17  CE1 HIS A   2     -10.675  -5.712   7.628  1.00 56.17           C  \nATOM     18  NE2 HIS A   2      -9.537  -6.338   7.379  1.00 53.82           N  \nATOM     19  N   ASN A   3      -8.384  -0.444   4.003  1.00 69.12           N  \nATOM     20  CA  ASN A   3      -7.969   0.540   3.009  1.00 67.88           C  \nATOM     21  C   ASN A   3      -7.447  -0.130   1.741  1.00 68.52           C  \nATOM     22  CB  ASN A   3      -6.908   1.476   3.590  1.00 64.76           C  \nATOM     23  O   ASN A   3      -6.554  -0.976   1.804  1.00 65.65           O  \nATOM     24  CG  ASN A   3      -7.145   2.928   3.222  1.00 63.49           C  \nATOM     25  ND2 ASN A   3      -7.408   3.759   4.223  1.00 61.23           N  \nATOM     26  OD1 ASN A   3      -7.093   3.299   2.046  1.00 61.17           O  \nATOM     27  N   PRO A   4      -8.339  -0.244   0.588  1.00 67.33           N  \nATOM     28  CA  PRO A   4      -7.762  -0.952  -0.557  1.00 66.82           C  \nATOM     29  C   PRO A   4      -6.631  -0.173  -1.224  1.00 66.54           C  \nATOM     30  CB  PRO A   4      -8.950  -1.112  -1.508  1.00 64.56           C  \nATOM     31  O   PRO A   4      -6.062  -0.632  -2.218  1.00 64.63           O  \nATOM     32  CG  PRO A   4     -10.144  -0.726  -0.697  1.00 62.29           C  \nATOM     33  CD  PRO A   4      -9.679   0.076   0.485  1.00 61.04           C  \nATOM     34  N   LEU A   5      -7.108   1.565   0.066  1.00 72.07           N  \nATOM     35  CA  LEU A   5      -6.369   1.898  -1.147  1.00 71.73           C  \nATOM     36  C   LEU A   5      -5.656   0.671  -1.704  1.00 70.46           C  \nATOM     37  CB  LEU A   5      -5.353   3.009  -0.868  1.00 68.56           C  \nATOM     38  O   LEU A   5      -5.019  -0.075  -0.956  1.00 65.75           O  \nATOM     39  CG  LEU A   5      -5.929   4.368  -0.464  1.00 66.22           C  \nATOM     40  CD1 LEU A   5      -4.836   5.251   0.130  1.00 61.28           C  \nATOM     41  CD2 LEU A   5      -6.581   5.050  -1.662  1.00 62.27           C  \nTER      42      LEU A   5\nEND\n","pdb");
+	viewer_17963141992439737.setStyle({"resi": [5]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_17963141992439737.setStyle({"resi": [1, 2, 3, 4]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_17963141992439737.zoomTo();
+viewer_17963141992439737.render();
+});
+</script>

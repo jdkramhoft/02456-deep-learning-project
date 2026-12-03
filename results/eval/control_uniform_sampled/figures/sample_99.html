@@ -1,0 +1,46 @@
+<div id="3dmolviewer_17963142179903104"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963142179903104" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963142179903104 = null;
+var warn = document.getElementById("3dmolwarning_17963142179903104");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963142179903104 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963142179903104"),{backgroundColor:"white"});
+viewer_17963142179903104.zoomTo();
+	viewer_17963142179903104.addModel("PARENT N/A\nATOM      1  N   LEU A   1       4.108   1.583  -3.350  1.00 62.36           N  \nATOM      2  CA  LEU A   1       2.684   1.810  -3.570  1.00 61.50           C  \nATOM      3  C   LEU A   1       2.096   2.684  -2.468  1.00 62.36           C  \nATOM      4  CB  LEU A   1       1.933   0.477  -3.637  1.00 59.20           C  \nATOM      5  O   LEU A   1       1.703   2.180  -1.413  1.00 58.59           O  \nATOM      6  CG  LEU A   1       2.362  -0.488  -4.743  1.00 58.50           C  \nATOM      7  CD1 LEU A   1       1.856  -1.895  -4.444  1.00 56.52           C  \nATOM      8  CD2 LEU A   1       1.854  -0.009  -6.098  1.00 58.05           C  \nATOM      9  N   ARG A   2       2.859   3.674  -2.800  1.00 69.48           N  \nATOM     10  CA  ARG A   2       2.253   4.715  -1.976  1.00 69.19           C  \nATOM     11  C   ARG A   2       0.915   5.162  -2.555  1.00 67.90           C  \nATOM     12  CB  ARG A   2       3.194   5.914  -1.846  1.00 66.35           C  \nATOM     13  O   ARG A   2       0.830   5.516  -3.733  1.00 62.38           O  \nATOM     14  CG  ARG A   2       4.252   5.753  -0.765  1.00 64.69           C  \nATOM     15  CD  ARG A   2       5.135   6.988  -0.652  1.00 62.35           C  \nATOM     16  NE  ARG A   2       6.168   6.820   0.367  1.00 56.51           N  \nATOM     17  NH1 ARG A   2       6.906   9.007   0.274  1.00 40.30           N  \nATOM     18  NH2 ARG A   2       7.889   7.521   1.716  1.00 32.32           N  \nATOM     19  CZ  ARG A   2       6.985   7.783   0.783  1.00 59.97           C  \nATOM     20  N   GLN A   3       0.140   4.966  -2.822  1.00 61.42           N  \nATOM     21  CA  GLN A   3      -0.849   4.623  -3.839  1.00 61.61           C  \nATOM     22  C   GLN A   3      -0.306   4.873  -5.242  1.00 60.70           C  \nATOM     23  CB  GLN A   3      -2.138   5.419  -3.625  1.00 59.51           C  \nATOM     24  O   GLN A   3      -0.708   5.830  -5.908  1.00 58.64           O  \nATOM     25  CG  GLN A   3      -3.024   4.868  -2.516  1.00 59.21           C  \nATOM     26  CD  GLN A   3      -4.261   5.715  -2.278  1.00 57.78           C  \nATOM     27  NE2 GLN A   3      -5.173   5.213  -1.453  1.00 48.94           N  \nATOM     28  OE1 GLN A   3      -4.395   6.811  -2.831  1.00 56.68           O  \nATOM     29  N   MET A   4       1.113   4.614  -5.216  1.00 65.62           N  \nATOM     30  CA  MET A   4       1.289   4.286  -6.628  1.00 65.37           C  \nATOM     31  C   MET A   4       1.131   2.787  -6.862  1.00 63.96           C  \nATOM     32  CB  MET A   4       2.660   4.751  -7.122  1.00 62.51           C  \nATOM     33  O   MET A   4       1.854   1.983  -6.272  1.00 60.59           O  \nATOM     34  CG  MET A   4       2.870   6.253  -7.023  1.00 62.01           C  \nATOM     35  SD  MET A   4       4.484   6.784  -7.717  1.00 51.59           S  \nATOM     36  CE  MET A   4       3.927   7.569  -9.256  1.00 54.00           C  \nTER      37      MET A   4\nEND\n","pdb");
+	viewer_17963142179903104.setStyle({"resi": [1, 2, 3, 4]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_17963142179903104.zoomTo();
+viewer_17963142179903104.render();
+});
+</script>

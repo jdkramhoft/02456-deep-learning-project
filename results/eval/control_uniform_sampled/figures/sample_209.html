@@ -1,0 +1,46 @@
+<div id="3dmolviewer_17963141857121196"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141857121196" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141857121196 = null;
+var warn = document.getElementById("3dmolwarning_17963141857121196");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141857121196 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141857121196"),{backgroundColor:"white"});
+viewer_17963141857121196.zoomTo();
+	viewer_17963141857121196.addModel("PARENT N/A\nATOM      1  N   TYR A   1       5.102   1.765  -2.732  1.00 73.43           N  \nATOM      2  CA  TYR A   1       5.192   0.433  -3.321  1.00 73.74           C  \nATOM      3  C   TYR A   1       3.939   0.108  -4.126  1.00 73.21           C  \nATOM      4  CB  TYR A   1       5.402  -0.623  -2.233  1.00 69.25           C  \nATOM      5  O   TYR A   1       2.822   0.203  -3.613  1.00 66.73           O  \nATOM      6  CG  TYR A   1       6.673  -0.434  -1.440  1.00 66.62           C  \nATOM      7  CD1 TYR A   1       7.881  -0.964  -1.888  1.00 62.56           C  \nATOM      8  CD2 TYR A   1       6.668   0.273  -0.243  1.00 64.85           C  \nATOM      9  CE1 TYR A   1       9.054  -0.794  -1.161  1.00 65.05           C  \nATOM     10  CE2 TYR A   1       7.835   0.449   0.493  1.00 62.97           C  \nATOM     11  OH  TYR A   1      10.180   0.084   0.751  1.00 66.86           O  \nATOM     12  CZ  TYR A   1       9.022  -0.087   0.026  1.00 67.43           C  \nATOM     13  N   ALA A   2       3.822   0.635  -5.140  1.00 75.85           N  \nATOM     14  CA  ALA A   2       2.664   0.778  -6.019  1.00 74.71           C  \nATOM     15  C   ALA A   2       1.962  -0.562  -6.222  1.00 74.78           C  \nATOM     16  CB  ALA A   2       3.085   1.365  -7.364  1.00 71.81           C  \nATOM     17  O   ALA A   2       2.606  -1.565  -6.539  1.00 70.22           O  \nATOM     18  N   ASP A   3       1.059  -1.117  -5.557  1.00 75.38           N  \nATOM     19  CA  ASP A   3       0.176  -2.250  -5.818  1.00 74.55           C  \nATOM     20  C   ASP A   3      -0.509  -2.110  -7.176  1.00 73.96           C  \nATOM     21  CB  ASP A   3      -0.872  -2.380  -4.711  1.00 70.69           C  \nATOM     22  O   ASP A   3      -1.261  -1.160  -7.403  1.00 70.40           O  \nATOM     23  CG  ASP A   3      -0.281  -2.821  -3.384  1.00 67.58           C  \nATOM     24  OD1 ASP A   3       0.444  -3.839  -3.347  1.00 65.67           O  \nATOM     25  OD2 ASP A   3      -0.544  -2.146  -2.365  1.00 69.41           O  \nATOM     26  N   MET A   4       0.155  -2.366  -8.333  1.00 74.24           N  \nATOM     27  CA  MET A   4      -0.454  -2.440  -9.658  1.00 73.84           C  \nATOM     28  C   MET A   4      -1.474  -3.572  -9.726  1.00 72.89           C  \nATOM     29  CB  MET A   4       0.616  -2.636 -10.733  1.00 69.96           C  \nATOM     30  O   MET A   4      -1.117  -4.744  -9.593  1.00 68.76           O  \nATOM     31  CG  MET A   4       1.473  -1.404 -10.976  1.00 67.02           C  \nATOM     32  SD  MET A   4       2.461  -1.528 -12.517  1.00 56.94           S  \nATOM     33  CE  MET A   4       2.872  -3.295 -12.492  1.00 60.83           C  \nATOM     34  N   THR A   5      -2.393  -3.565  -8.759  1.00 75.70           N  \nATOM     35  CA  THR A   5      -3.539  -4.443  -8.970  1.00 74.75           C  \nATOM     36  C   THR A   5      -4.119  -4.249 -10.368  1.00 74.89           C  \nATOM     37  CB  THR A   5      -4.635  -4.193  -7.917  1.00 71.93           C  \nATOM     38  O   THR A   5      -4.491  -3.135 -10.742  1.00 72.98           O  \nATOM     39  CG2 THR A   5      -4.129  -4.501  -6.512  1.00 64.13           C  \nATOM     40  OG1 THR A   5      -5.042  -2.821  -7.976  1.00 66.97           O  \nATOM     41  N   ILE A   6      -3.366  -4.728 -11.293  1.00 80.46           N  \nATOM     42  CA  ILE A   6      -3.774  -4.933 -12.679  1.00 79.85           C  \nATOM     43  C   ILE A   6      -4.860  -6.004 -12.744  1.00 79.77           C  \nATOM     44  CB  ILE A   6      -2.575  -5.330 -13.568  1.00 76.84           C  \nATOM     45  O   ILE A   6      -4.691  -7.102 -12.208  1.00 76.71           O  \nATOM     46  CG1 ILE A   6      -1.529  -4.210 -13.586  1.00 67.41           C  \nATOM     47  CG2 ILE A   6      -3.043  -5.666 -14.987  1.00 67.32           C  \nATOM     48  CD1 ILE A   6      -0.198  -4.616 -14.204  1.00 66.18           C  \nATOM     49  N   ALA A   7      -6.233  -5.935 -12.750  1.00 74.98           N  \nATOM     50  CA  ALA A   7      -7.271  -6.886 -13.138  1.00 74.44           C  \nATOM     51  C   ALA A   7      -6.787  -7.799 -14.260  1.00 73.50           C  \nATOM     52  CB  ALA A   7      -8.537  -6.147 -13.566  1.00 69.51           C  \nATOM     53  O   ALA A   7      -6.157  -7.339 -15.215  1.00 69.66           O  \nTER      54      ALA A   7\nEND\n","pdb");
+	viewer_17963141857121196.setStyle({"resi": [1, 2, 3, 4, 5, 6, 7]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_17963141857121196.zoomTo();
+viewer_17963141857121196.render();
+});
+</script>

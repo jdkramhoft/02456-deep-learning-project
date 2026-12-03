@@ -1,0 +1,46 @@
+<div id="3dmolviewer_17963141799937167"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141799937167" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141799937167 = null;
+var warn = document.getElementById("3dmolwarning_17963141799937167");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141799937167 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141799937167"),{backgroundColor:"white"});
+viewer_17963141799937167.zoomTo();
+	viewer_17963141799937167.addModel("PARENT N/A\nATOM      1  N   THR A   1       4.624  18.182  10.887  1.00 75.32           N  \nATOM      2  CA  THR A   1       3.636  17.908   9.850  1.00 76.04           C  \nATOM      3  C   THR A   1       3.779  16.481   9.330  1.00 76.79           C  \nATOM      4  CB  THR A   1       3.764  18.900   8.679  1.00 70.47           C  \nATOM      5  O   THR A   1       4.881  16.047   8.987  1.00 70.27           O  \nATOM      6  CG2 THR A   1       2.406  19.182   8.046  1.00 60.48           C  \nATOM      7  OG1 THR A   1       4.320  20.130   9.161  1.00 64.12           O  \nATOM      8  N   HIS A   2       2.762  15.356   9.755  1.00 83.29           N  \nATOM      9  CA  HIS A   2       2.871  13.963   9.338  1.00 83.56           C  \nATOM     10  C   HIS A   2       2.030  13.692   8.095  1.00 81.98           C  \nATOM     11  CB  HIS A   2       2.447  13.029  10.473  1.00 77.91           C  \nATOM     12  O   HIS A   2       0.856  14.065   8.042  1.00 73.69           O  \nATOM     13  CG  HIS A   2       3.591  12.322  11.127  1.00 70.29           C  \nATOM     14  CD2 HIS A   2       4.286  12.608  12.253  1.00 65.38           C  \nATOM     15  ND1 HIS A   2       4.145  11.169  10.614  1.00 65.37           N  \nATOM     16  CE1 HIS A   2       5.134  10.776  11.399  1.00 65.40           C  \nATOM     17  NE2 HIS A   2       5.240  11.632  12.401  1.00 62.90           N  \nATOM     18  N   ILE A   3       2.749  13.780   7.073  1.00 81.45           N  \nATOM     19  CA  ILE A   3       2.139  13.529   5.771  1.00 81.12           C  \nATOM     20  C   ILE A   3       1.743  12.058   5.663  1.00 80.48           C  \nATOM     21  CB  ILE A   3       3.091  13.914   4.617  1.00 78.00           C  \nATOM     22  O   ILE A   3       2.547  11.169   5.953  1.00 75.85           O  \nATOM     23  CG1 ILE A   3       3.307  15.431   4.587  1.00 68.93           C  \nATOM     24  CG2 ILE A   3       2.546  13.412   3.277  1.00 68.78           C  \nATOM     25  CD1 ILE A   3       4.434  15.878   3.666  1.00 68.85           C  \nATOM     26  N   THR A   4       0.572  11.803   5.890  1.00 84.52           N  \nATOM     27  CA  THR A   4       0.048  10.449   5.745  1.00 84.13           C  \nATOM     28  C   THR A   4      -0.449  10.211   4.322  1.00 83.60           C  \nATOM     29  CB  THR A   4      -1.094  10.182   6.742  1.00 81.30           C  \nATOM     30  O   THR A   4      -1.131  11.062   3.746  1.00 78.91           O  \nATOM     31  CG2 THR A   4      -0.591  10.233   8.181  1.00 71.35           C  \nATOM     32  OG1 THR A   4      -2.114  11.174   6.569  1.00 72.22           O  \nATOM     33  N   TRP A   5       0.122   9.385   3.635  1.00 85.52           N  \nATOM     34  CA  TRP A   5      -0.228   8.945   2.289  1.00 85.46           C  \nATOM     35  C   TRP A   5      -1.455   8.039   2.315  1.00 84.96           C  \nATOM     36  CB  TRP A   5       0.949   8.212   1.639  1.00 82.28           C  \nATOM     37  O   TRP A   5      -1.528   7.105   3.116  1.00 80.06           O  \nATOM     38  CG  TRP A   5       0.740   7.888   0.191  1.00 73.49           C  \nATOM     39  CD1 TRP A   5      -0.328   7.237  -0.363  1.00 65.59           C  \nATOM     40  CD2 TRP A   5       1.625   8.198  -0.890  1.00 67.55           C  \nATOM     41  CE2 TRP A   5       1.030   7.704  -2.072  1.00 66.74           C  \nATOM     42  CE3 TRP A   5       2.865   8.846  -0.974  1.00 73.46           C  \nATOM     43  NE1 TRP A   5      -0.159   7.123  -1.723  1.00 74.55           N  \nATOM     44  CH2 TRP A   5       2.846   8.477  -3.378  1.00 68.69           C  \nATOM     45  CZ2 TRP A   5       1.634   7.839  -3.325  1.00 71.96           C  \nATOM     46  CZ3 TRP A   5       3.464   8.979  -2.221  1.00 69.62           C  \nATOM     47  N   SER A   6      -2.631   8.397   1.824  1.00 83.31           N  \nATOM     48  CA  SER A   6      -3.839   7.584   1.731  1.00 82.51           C  \nATOM     49  C   SER A   6      -3.842   6.742   0.460  1.00 82.61           C  \nATOM     50  CB  SER A   6      -5.085   8.469   1.770  1.00 80.19           C  \nATOM     51  O   SER A   6      -3.376   7.191  -0.590  1.00 79.58           O  \nATOM     52  OG  SER A   6      -5.109   9.253   2.951  1.00 75.61           O  \nATOM     53  N   ALA A   7      -3.938   5.466   0.414  1.00 83.19           N  \nATOM     54  CA  ALA A   7      -4.059   4.495  -0.670  1.00 82.08           C  \nATOM     55  C   ALA A   7      -5.445   4.555  -1.307  1.00 82.09           C  \nATOM     56  CB  ALA A   7      -3.773   3.086  -0.156  1.00 80.40           C  \nATOM     57  O   ALA A   7      -6.452   4.672  -0.606  1.00 77.89           O  \nATOM     58  N   CYS A   8      -5.649   4.616  -2.498  1.00 79.89           N  \nATOM     59  CA  CYS A   8      -6.837   4.610  -3.344  1.00 79.61           C  \nATOM     60  C   CYS A   8      -7.250   3.186  -3.694  1.00 79.63           C  \nATOM     61  CB  CYS A   8      -6.587   5.407  -4.624  1.00 76.95           C  \nATOM     62  O   CYS A   8      -6.401   2.344  -3.991  1.00 76.08           O  \nATOM     63  SG  CYS A   8      -6.728   7.195  -4.408  1.00 73.91           S  \nATOM     64  N   VAL A   9      -8.355   2.523  -3.364  1.00 84.01           N  \nATOM     65  CA  VAL A   9      -8.906   1.178  -3.485  1.00 83.81           C  \nATOM     66  C   VAL A   9      -9.744   1.076  -4.758  1.00 85.45           C  \nATOM     67  CB  VAL A   9      -9.759   0.801  -2.253  1.00 81.53           C  \nATOM     68  O   VAL A   9     -10.679   1.855  -4.957  1.00 84.10           O  \nATOM     69  CG1 VAL A   9     -10.277  -0.632  -2.373  1.00 74.19           C  \nATOM     70  CG2 VAL A   9      -8.948   0.974  -0.970  1.00 75.78           C  \nATOM     71  N   LEU A  10      -9.522   0.302  -5.857  1.00 87.66           N  \nATOM     72  CA  LEU A  10     -10.251  -0.067  -7.065  1.00 86.61           C  \nATOM     73  C   LEU A  10     -11.056  -1.344  -6.847  1.00 86.59           C  \nATOM     74  CB  LEU A  10      -9.285  -0.253  -8.239  1.00 83.92           C  \nATOM     75  O   LEU A  10     -10.549  -2.312  -6.276  1.00 83.78           O  \nATOM     76  CG  LEU A  10      -8.594   1.010  -8.755  1.00 77.12           C  \nATOM     77  CD1 LEU A  10      -7.401   0.642  -9.630  1.00 73.18           C  \nATOM     78  CD2 LEU A  10      -9.580   1.883  -9.525  1.00 73.55           C  \nATOM     79  N   ILE A  11     -12.317  -1.460  -6.886  1.00 89.35           N  \nATOM     80  CA  ILE A  11     -13.172  -2.642  -6.860  1.00 87.82           C  \nATOM     81  C   ILE A  11     -13.132  -3.338  -8.219  1.00 87.72           C  \nATOM     82  CB  ILE A  11     -14.627  -2.279  -6.487  1.00 82.90           C  \nATOM     83  O   ILE A  11     -13.040  -2.680  -9.258  1.00 83.73           O  \nATOM     84  CG1 ILE A  11     -14.650  -1.366  -5.255  1.00 72.89           C  \nATOM     85  CG2 ILE A  11     -15.454  -3.545  -6.246  1.00 72.54           C  \nATOM     86  CD1 ILE A  11     -15.970  -0.636  -5.051  1.00 71.18           C  \nTER      87      ILE A  11\nEND\n","pdb");
+	viewer_17963141799937167.setStyle({"resi": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_17963141799937167.zoomTo();
+viewer_17963141799937167.render();
+});
+</script>

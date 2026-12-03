@@ -1,0 +1,47 @@
+<div id="3dmolviewer_17963141927115874"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141927115874" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141927115874 = null;
+var warn = document.getElementById("3dmolwarning_17963141927115874");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141927115874 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141927115874"),{backgroundColor:"white"});
+viewer_17963141927115874.zoomTo();
+	viewer_17963141927115874.addModel("PARENT N/A\nATOM      1  N   ARG A   1      -4.503  -0.349   9.122  1.00 73.82           N  \nATOM      2  CA  ARG A   1      -4.597  -1.545   8.291  1.00 73.07           C  \nATOM      3  C   ARG A   1      -6.044  -1.827   7.900  1.00 73.13           C  \nATOM      4  CB  ARG A   1      -4.006  -2.754   9.019  1.00 70.51           C  \nATOM      5  O   ARG A   1      -6.338  -2.858   7.292  1.00 66.30           O  \nATOM      6  CG  ARG A   1      -3.225  -3.695   8.116  1.00 66.57           C  \nATOM      7  CD  ARG A   1      -2.612  -4.848   8.898  1.00 64.94           C  \nATOM      8  NE  ARG A   1      -1.283  -5.191   8.400  1.00 58.31           N  \nATOM      9  NH1 ARG A   1      -0.260  -5.111  10.470  1.00 42.80           N  \nATOM     10  NH2 ARG A   1       0.964  -5.625   8.601  1.00 35.38           N  \nATOM     11  CZ  ARG A   1      -0.196  -5.308   9.158  1.00 61.21           C  \nATOM     12  N   GLU A   2      -6.190  -1.207   7.574  1.00 65.15           N  \nATOM     13  CA  GLU A   2      -7.460  -0.825   6.963  1.00 63.41           C  \nATOM     14  C   GLU A   2      -7.286   0.368   6.028  1.00 63.83           C  \nATOM     15  CB  GLU A   2      -8.499  -0.502   8.040  1.00 61.76           C  \nATOM     16  O   GLU A   2      -7.927   0.439   4.978  1.00 59.34           O  \nATOM     17  CG  GLU A   2      -9.052  -1.730   8.749  1.00 60.44           C  \nATOM     18  CD  GLU A   2      -9.966  -1.389   9.915  1.00 58.57           C  \nATOM     19  OE1 GLU A   2     -10.154  -0.186  10.208  1.00 59.15           O  \nATOM     20  OE2 GLU A   2     -10.497  -2.332  10.543  1.00 54.64           O  \nATOM     21  N   ASN A   3      -6.607   0.274   6.827  1.00 66.96           N  \nATOM     22  CA  ASN A   3      -5.971   1.381   6.120  1.00 66.33           C  \nATOM     23  C   ASN A   3      -4.487   1.484   6.459  1.00 66.06           C  \nATOM     24  CB  ASN A   3      -6.681   2.699   6.437  1.00 63.76           C  \nATOM     25  O   ASN A   3      -3.697   1.994   5.662  1.00 62.07           O  \nATOM     26  CG  ASN A   3      -8.059   2.785   5.812  1.00 61.22           C  \nATOM     27  ND2 ASN A   3      -8.964   3.501   6.468  1.00 56.85           N  \nATOM     28  OD1 ASN A   3      -8.309   2.211   4.749  1.00 57.59           O  \nATOM     29  N   GLU A   4      -3.539   0.212   6.638  1.00 69.14           N  \nATOM     30  CA  GLU A   4      -2.119   0.532   6.538  1.00 67.74           C  \nATOM     31  C   GLU A   4      -1.681   0.654   5.081  1.00 67.52           C  \nATOM     32  CB  GLU A   4      -1.277  -0.527   7.254  1.00 65.15           C  \nATOM     33  O   GLU A   4      -0.795   1.447   4.758  1.00 60.61           O  \nATOM     34  CG  GLU A   4      -1.303  -0.412   8.771  1.00 62.25           C  \nATOM     35  CD  GLU A   4      -0.575  -1.548   9.471  1.00 59.65           C  \nATOM     36  OE1 GLU A   4      -0.077  -2.467   8.782  1.00 58.11           O  \nATOM     37  OE2 GLU A   4      -0.502  -1.519  10.720  1.00 54.91           O  \nTER      38      GLU A   4\nEND\n","pdb");
+	viewer_17963141927115874.setStyle({"resi": [1]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_17963141927115874.setStyle({"resi": [2, 3, 4]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_17963141927115874.zoomTo();
+viewer_17963141927115874.render();
+});
+</script>

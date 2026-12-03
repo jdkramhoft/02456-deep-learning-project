@@ -1,0 +1,47 @@
+<div id="3dmolviewer_1796314159750304"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_1796314159750304" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_1796314159750304 = null;
+var warn = document.getElementById("3dmolwarning_1796314159750304");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_1796314159750304 = $3Dmol.createViewer(document.getElementById("3dmolviewer_1796314159750304"),{backgroundColor:"white"});
+viewer_1796314159750304.zoomTo();
+	viewer_1796314159750304.addModel("PARENT N/A\nATOM      1  N   LEU A   1      -8.964   7.164   0.941  1.00 57.72           N  \nATOM      2  CA  LEU A   1      -9.638   6.728  -0.277  1.00 55.86           C  \nATOM      3  C   LEU A   1      -9.664   7.845  -1.314  1.00 58.02           C  \nATOM      4  CB  LEU A   1     -11.065   6.271   0.035  1.00 55.82           C  \nATOM      5  O   LEU A   1      -9.723   7.581  -2.517  1.00 56.93           O  \nATOM      6  CG  LEU A   1     -11.203   5.032   0.921  1.00 54.77           C  \nATOM      7  CD1 LEU A   1     -12.608   4.955   1.510  1.00 53.93           C  \nATOM      8  CD2 LEU A   1     -10.879   3.770   0.129  1.00 55.07           C  \nATOM      9  N   ASN A   2      -9.396   9.763  -1.395  1.00 48.15           N  \nATOM     10  CA  ASN A   2      -8.101   9.900  -0.737  1.00 48.09           C  \nATOM     11  C   ASN A   2      -7.718   8.629   0.016  1.00 48.00           C  \nATOM     12  CB  ASN A   2      -8.105  11.100   0.213  1.00 46.62           C  \nATOM     13  O   ASN A   2      -6.540   8.275   0.086  1.00 48.90           O  \nATOM     14  CG  ASN A   2      -8.051  12.425  -0.521  1.00 47.23           C  \nATOM     15  ND2 ASN A   2      -8.606  13.464   0.092  1.00 46.09           N  \nATOM     16  OD1 ASN A   2      -7.516  12.514  -1.629  1.00 47.21           O  \nTER      17      ASN A   2\nEND\n","pdb");
+	viewer_1796314159750304.setStyle({"resi": [1]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_1796314159750304.setStyle({"resi": [2]},{"cartoon": {"color": "#FF7D45"}});
+	viewer_1796314159750304.zoomTo();
+viewer_1796314159750304.render();
+});
+</script>

@@ -1,0 +1,2 @@
+setting,n,frac_valid,frac_unique,nearest_identity_median,mean_plddt
+control_uniform_sampled,256.0,0.9375,0.9296875,0.10102040816326531,59.91640194257101

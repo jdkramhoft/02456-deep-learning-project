@@ -1,0 +1,46 @@
+<div id="3dmolviewer_17963142174785106"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963142174785106" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963142174785106 = null;
+var warn = document.getElementById("3dmolwarning_17963142174785106");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963142174785106 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963142174785106"),{backgroundColor:"white"});
+viewer_17963142174785106.zoomTo();
+	viewer_17963142174785106.addModel("PARENT N/A\nATOM      1  N   SER A   1      -3.046  -0.822   8.085  1.00 60.31           N  \nATOM      2  CA  SER A   1      -3.154  -0.394   6.694  1.00 59.84           C  \nATOM      3  C   SER A   1      -4.595  -0.055   6.330  1.00 60.59           C  \nATOM      4  CB  SER A   1      -2.624  -1.479   5.756  1.00 56.71           C  \nATOM      5  O   SER A   1      -5.532  -0.670   6.845  1.00 57.43           O  \nATOM      6  OG  SER A   1      -1.261  -1.757   6.027  1.00 57.04           O  \nATOM      7  N   ILE A   2      -5.077   0.490   6.390  1.00 68.45           N  \nATOM      8  CA  ILE A   2      -6.461   0.445   5.930  1.00 68.34           C  \nATOM      9  C   ILE A   2      -6.723  -0.875   5.210  1.00 67.87           C  \nATOM     10  CB  ILE A   2      -6.787   1.637   5.002  1.00 64.62           C  \nATOM     11  O   ILE A   2      -6.121  -1.152   4.169  1.00 64.51           O  \nATOM     12  CG1 ILE A   2      -6.841   2.941   5.806  1.00 60.34           C  \nATOM     13  CG2 ILE A   2      -8.104   1.397   4.258  1.00 60.05           C  \nATOM     14  CD1 ILE A   2      -7.715   4.018   5.179  1.00 59.44           C  \nATOM     15  N   SER A   3      -6.593  -1.778   5.630  1.00 65.48           N  \nATOM     16  CA  SER A   3      -6.565  -3.237   5.633  1.00 64.61           C  \nATOM     17  C   SER A   3      -7.738  -3.815   4.849  1.00 63.03           C  \nATOM     18  CB  SER A   3      -6.586  -3.771   7.066  1.00 59.84           C  \nATOM     19  O   SER A   3      -8.811  -3.210   4.791  1.00 59.32           O  \nATOM     20  OG  SER A   3      -7.869  -3.604   7.645  1.00 58.71           O  \nATOM     21  N   TYR A   4      -7.456  -4.495   3.839  1.00 70.04           N  \nATOM     22  CA  TYR A   4      -8.187  -5.340   2.901  1.00 68.87           C  \nATOM     23  C   TYR A   4      -9.613  -5.580   3.380  1.00 67.72           C  \nATOM     24  CB  TYR A   4      -7.468  -6.679   2.710  1.00 66.54           C  \nATOM     25  O   TYR A   4     -10.312  -6.451   2.857  1.00 63.62           O  \nATOM     26  CG  TYR A   4      -6.229  -6.586   1.853  1.00 66.16           C  \nATOM     27  CD1 TYR A   4      -6.323  -6.398   0.476  1.00 61.47           C  \nATOM     28  CD2 TYR A   4      -4.962  -6.687   2.418  1.00 62.24           C  \nATOM     29  CE1 TYR A   4      -5.185  -6.314  -0.318  1.00 61.63           C  \nATOM     30  CE2 TYR A   4      -3.816  -6.605   1.633  1.00 58.64           C  \nATOM     31  OH  TYR A   4      -2.807  -6.336  -0.513  1.00 66.30           O  \nATOM     32  CZ  TYR A   4      -3.937  -6.418   0.269  1.00 62.29           C  \nATOM     33  N   ALA A   5      -9.696  -4.725   4.217  1.00 66.49           N  \nATOM     34  CA  ALA A   5     -11.149  -4.850   4.283  1.00 65.00           C  \nATOM     35  C   ALA A   5     -11.833  -3.608   3.717  1.00 64.93           C  \nATOM     36  CB  ALA A   5     -11.599  -5.091   5.722  1.00 62.93           C  \nATOM     37  O   ALA A   5     -11.439  -2.481   4.024  1.00 62.27           O  \nTER      38      ALA A   5\nEND\n","pdb");
+	viewer_17963142174785106.setStyle({"resi": [1, 2, 3, 4, 5]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_17963142174785106.zoomTo();
+viewer_17963142174785106.render();
+});
+</script>

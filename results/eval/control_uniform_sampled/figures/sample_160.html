@@ -1,0 +1,47 @@
+<div id="3dmolviewer_17963141727386973"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141727386973" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141727386973 = null;
+var warn = document.getElementById("3dmolwarning_17963141727386973");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141727386973 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141727386973"),{backgroundColor:"white"});
+viewer_17963141727386973.zoomTo();
+	viewer_17963141727386973.addModel("PARENT N/A\nATOM      1  N   HIS A   1       4.175   6.536   6.859  1.00 70.64           N  \nATOM      2  CA  HIS A   1       3.399   6.477   5.626  1.00 75.18           C  \nATOM      3  C   HIS A   1       1.932   6.806   5.881  1.00 74.58           C  \nATOM      4  CB  HIS A   1       3.523   5.095   4.981  1.00 65.87           C  \nATOM      5  O   HIS A   1       1.387   6.456   6.930  1.00 68.29           O  \nATOM      6  CG  HIS A   1       2.591   4.885   3.829  1.00 62.89           C  \nATOM      7  CD2 HIS A   1       1.268   5.137   3.699  1.00 60.31           C  \nATOM      8  ND1 HIS A   1       3.003   4.349   2.628  1.00 62.71           N  \nATOM      9  CE1 HIS A   1       1.969   4.281   1.806  1.00 58.44           C  \nATOM     10  NE2 HIS A   1       0.904   4.753   2.432  1.00 56.65           N  \nATOM     11  N   GLY A   2       1.290   7.800   5.308  1.00 86.19           N  \nATOM     12  CA  GLY A   2       0.033   8.499   5.522  1.00 85.71           C  \nATOM     13  C   GLY A   2      -1.086   7.587   5.989  1.00 84.30           C  \nATOM     14  O   GLY A   2      -0.896   6.375   6.108  1.00 73.53           O  \nATOM     15  N   PRO A   3      -2.024   7.992   6.464  1.00 72.77           N  \nATOM     16  CA  PRO A   3      -3.112   7.256   7.112  1.00 71.05           C  \nATOM     17  C   PRO A   3      -3.437   5.941   6.408  1.00 71.64           C  \nATOM     18  CB  PRO A   3      -4.293   8.227   7.027  1.00 67.24           C  \nATOM     19  O   PRO A   3      -3.361   5.859   5.179  1.00 66.84           O  \nATOM     20  CG  PRO A   3      -3.934   9.169   5.924  1.00 65.94           C  \nATOM     21  CD  PRO A   3      -2.444   9.142   5.739  1.00 65.50           C  \nATOM     22  N   CYS A   4      -3.376   4.686   6.822  1.00 70.29           N  \nATOM     23  CA  CYS A   4      -4.215   3.552   6.452  1.00 68.81           C  \nATOM     24  C   CYS A   4      -5.682   3.839   6.751  1.00 67.92           C  \nATOM     25  CB  CYS A   4      -3.771   2.292   7.194  1.00 66.57           C  \nATOM     26  O   CYS A   4      -6.025   4.247   7.862  1.00 65.12           O  \nATOM     27  SG  CYS A   4      -2.063   1.811   6.854  1.00 64.07           S  \nATOM     28  N   THR A   5      -6.589   4.892   5.902  1.00 77.07           N  \nATOM     29  CA  THR A   5      -8.024   5.154   5.918  1.00 76.34           C  \nATOM     30  C   THR A   5      -8.812   3.861   5.720  1.00 75.74           C  \nATOM     31  CB  THR A   5      -8.419   6.170   4.830  1.00 73.63           C  \nATOM     32  O   THR A   5      -8.608   3.148   4.735  1.00 71.11           O  \nATOM     33  CG2 THR A   5      -9.442   7.170   5.357  1.00 66.86           C  \nATOM     34  OG1 THR A   5      -7.250   6.880   4.401  1.00 67.00           O  \nATOM     35  N   PHE A   6      -9.226   2.869   6.988  1.00 75.38           N  \nATOM     36  CA  PHE A   6     -10.000   1.635   6.918  1.00 74.92           C  \nATOM     37  C   PHE A   6     -10.884   1.620   5.677  1.00 73.83           C  \nATOM     38  CB  PHE A   6     -10.858   1.466   8.176  1.00 72.06           C  \nATOM     39  O   PHE A   6     -11.532   2.619   5.358  1.00 68.05           O  \nATOM     40  CG  PHE A   6     -10.080   1.569   9.460  1.00 68.75           C  \nATOM     41  CD1 PHE A   6      -9.419   0.463   9.980  1.00 64.33           C  \nATOM     42  CD2 PHE A   6     -10.010   2.774  10.148  1.00 65.86           C  \nATOM     43  CE1 PHE A   6      -8.698   0.556  11.168  1.00 62.44           C  \nATOM     44  CE2 PHE A   6      -9.291   2.875  11.336  1.00 62.07           C  \nATOM     45  CZ  PHE A   6      -8.637   1.764  11.845  1.00 63.39           C  \nTER      46      PHE A   6\nEND\n","pdb");
+	viewer_17963141727386973.setStyle({"resi": [1, 2, 3, 5, 6]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_17963141727386973.setStyle({"resi": [4]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_17963141727386973.zoomTo();
+viewer_17963141727386973.render();
+});
+</script>

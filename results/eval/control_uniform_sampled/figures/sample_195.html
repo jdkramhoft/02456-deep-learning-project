@@ -1,0 +1,47 @@
+<div id="3dmolviewer_1796314181959509"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_1796314181959509" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_1796314181959509 = null;
+var warn = document.getElementById("3dmolwarning_1796314181959509");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_1796314181959509 = $3Dmol.createViewer(document.getElementById("3dmolviewer_1796314181959509"),{backgroundColor:"white"});
+viewer_1796314181959509.zoomTo();
+	viewer_1796314181959509.addModel("PARENT N/A\nATOM      1  N   PRO A   1      -0.573  -0.863  15.095  1.00 68.88           N  \nATOM      2  CA  PRO A   1      -1.567  -0.777  14.023  1.00 68.17           C  \nATOM      3  C   PRO A   1      -1.109  -1.463  12.738  1.00 69.34           C  \nATOM      4  CB  PRO A   1      -1.728   0.730  13.810  1.00 63.57           C  \nATOM      5  O   PRO A   1       0.077  -1.420  12.400  1.00 64.28           O  \nATOM      6  CG  PRO A   1      -0.493   1.333  14.400  1.00 62.37           C  \nATOM      7  CD  PRO A   1       0.028   0.408  15.462  1.00 60.94           C  \nATOM      8  N   ARG A   2      -1.618  -2.587  12.272  1.00 77.96           N  \nATOM      9  CA  ARG A   2      -1.262  -3.499  11.190  1.00 76.76           C  \nATOM     10  C   ARG A   2      -1.452  -2.837   9.830  1.00 76.05           C  \nATOM     11  CB  ARG A   2      -2.096  -4.780  11.270  1.00 72.72           C  \nATOM     12  O   ARG A   2      -2.501  -2.247   9.562  1.00 71.85           O  \nATOM     13  CG  ARG A   2      -1.715  -5.829  10.238  1.00 69.51           C  \nATOM     14  CD  ARG A   2      -2.452  -7.141  10.468  1.00 68.93           C  \nATOM     15  NE  ARG A   2      -2.321  -8.041   9.326  1.00 62.80           N  \nATOM     16  NH1 ARG A   2      -2.251  -9.972  10.592  1.00 53.08           N  \nATOM     17  NH2 ARG A   2      -2.112 -10.088   8.307  1.00 50.70           N  \nATOM     18  CZ  ARG A   2      -2.228  -9.365   9.411  1.00 67.80           C  \nATOM     19  N   ILE A   3      -0.789  -2.280   8.911  1.00 77.86           N  \nATOM     20  CA  ILE A   3      -0.780  -1.669   7.587  1.00 77.13           C  \nATOM     21  C   ILE A   3      -0.831  -2.757   6.516  1.00 77.10           C  \nATOM     22  CB  ILE A   3       0.465  -0.777   7.385  1.00 74.22           C  \nATOM     23  O   ILE A   3       0.083  -3.578   6.412  1.00 73.30           O  \nATOM     24  CG1 ILE A   3       0.490   0.349   8.425  1.00 66.36           C  \nATOM     25  CG2 ILE A   3       0.498  -0.210   5.962  1.00 65.94           C  \nATOM     26  CD1 ILE A   3       0.385   1.746   7.827  1.00 66.06           C  \nATOM     27  N   ASN A   4      -2.123  -3.168   6.207  1.00 77.94           N  \nATOM     28  CA  ASN A   4      -2.631  -4.137   5.241  1.00 77.17           C  \nATOM     29  C   ASN A   4      -2.488  -3.627   3.809  1.00 76.53           C  \nATOM     30  CB  ASN A   4      -4.092  -4.479   5.540  1.00 73.97           C  \nATOM     31  O   ASN A   4      -3.014  -2.566   3.468  1.00 73.41           O  \nATOM     32  CG  ASN A   4      -4.271  -5.140   6.892  1.00 70.04           C  \nATOM     33  ND2 ASN A   4      -5.366  -4.815   7.570  1.00 67.37           N  \nATOM     34  OD1 ASN A   4      -3.433  -5.934   7.325  1.00 65.44           O  \nATOM     35  N   TRP A   5      -1.296  -3.822   3.274  1.00 79.66           N  \nATOM     36  CA  TRP A   5      -0.825  -3.588   1.913  1.00 80.75           C  \nATOM     37  C   TRP A   5      -1.792  -4.178   0.893  1.00 78.80           C  \nATOM     38  CB  TRP A   5       0.571  -4.187   1.717  1.00 75.34           C  \nATOM     39  O   TRP A   5      -2.095  -5.373   0.933  1.00 73.34           O  \nATOM     40  CG  TRP A   5       1.305  -3.645   0.527  1.00 68.82           C  \nATOM     41  CD1 TRP A   5       1.029  -3.885  -0.790  1.00 63.16           C  \nATOM     42  CD2 TRP A   5       2.440  -2.774   0.547  1.00 65.74           C  \nATOM     43  CE2 TRP A   5       2.800  -2.526  -0.796  1.00 62.91           C  \nATOM     44  CE3 TRP A   5       3.188  -2.178   1.572  1.00 71.70           C  \nATOM     45  NE1 TRP A   5       1.925  -3.215  -1.591  1.00 72.55           N  \nATOM     46  CH2 TRP A   5       4.592  -1.136  -0.119  1.00 67.06           C  \nATOM     47  CZ2 TRP A   5       3.878  -1.706  -1.140  1.00 70.03           C  \nATOM     48  CZ3 TRP A   5       4.259  -1.363   1.227  1.00 67.95           C  \nATOM     49  N   VAL A   6      -2.925  -3.578   0.515  1.00 79.30           N  \nATOM     50  CA  VAL A   6      -3.870  -3.971  -0.525  1.00 78.99           C  \nATOM     51  C   VAL A   6      -3.425  -3.402  -1.870  1.00 79.80           C  \nATOM     52  CB  VAL A   6      -5.304  -3.501  -0.195  1.00 76.71           C  \nATOM     53  O   VAL A   6      -3.169  -2.202  -1.989  1.00 78.57           O  \nATOM     54  CG1 VAL A   6      -6.335  -4.483  -0.750  1.00 69.09           C  \nATOM     55  CG2 VAL A   6      -5.477  -3.335   1.313  1.00 69.65           C  \nATOM     56  N   PRO A   7      -2.802  -4.266  -2.829  1.00 80.15           N  \nATOM     57  CA  PRO A   7      -2.461  -3.905  -4.208  1.00 79.99           C  \nATOM     58  C   PRO A   7      -3.609  -3.214  -4.938  1.00 79.58           C  \nATOM     59  CB  PRO A   7      -2.135  -5.254  -4.854  1.00 77.75           C  \nATOM     60  O   PRO A   7      -4.775  -3.404  -4.584  1.00 76.84           O  \nATOM     61  CG  PRO A   7      -2.334  -6.258  -3.765  1.00 75.11           C  \nATOM     62  CD  PRO A   7      -2.956  -5.566  -2.586  1.00 76.85           C  \nATOM     63  N   MET A   8      -3.824  -2.008  -5.209  1.00 78.60           N  \nATOM     64  CA  MET A   8      -4.782  -1.252  -6.011  1.00 77.58           C  \nATOM     65  C   MET A   8      -5.168  -2.023  -7.268  1.00 76.94           C  \nATOM     66  CB  MET A   8      -4.206   0.114  -6.392  1.00 74.33           C  \nATOM     67  O   MET A   8      -4.318  -2.652  -7.902  1.00 74.54           O  \nATOM     68  CG  MET A   8      -5.165   0.983  -7.188  1.00 70.36           C  \nATOM     69  SD  MET A   8      -6.548   1.623  -6.166  1.00 67.18           S  \nATOM     70  CE  MET A   8      -7.599   2.339  -7.461  1.00 63.32           C  \nTER      71      MET A   8\nEND\n","pdb");
+	viewer_1796314181959509.setStyle({"resi": [2, 3, 4, 5, 6, 7, 8]},{"cartoon": {"color": "#65CBF3"}});
+	viewer_1796314181959509.setStyle({"resi": [1]},{"cartoon": {"color": "#FFDB13"}});
+	viewer_1796314181959509.zoomTo();
+viewer_1796314181959509.render();
+});
+</script>

@@ -1,0 +1,46 @@
+<div id="3dmolviewer_17963142000246449"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963142000246449" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963142000246449 = null;
+var warn = document.getElementById("3dmolwarning_17963142000246449");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963142000246449 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963142000246449"),{backgroundColor:"white"});
+viewer_17963142000246449.zoomTo();
+	viewer_17963142000246449.addModel("PARENT N/A\nATOM      1  N   LYS A   1       7.848 -14.105 -23.238  1.00 32.16           N  \nATOM      2  CA  LYS A   1       8.312 -15.304 -22.547  1.00 35.79           C  \nATOM      3  C   LYS A   1       7.274 -15.795 -21.542  1.00 32.48           C  \nATOM      4  CB  LYS A   1       9.641 -15.035 -21.838  1.00 32.57           C  \nATOM      5  O   LYS A   1       7.357 -16.927 -21.059  1.00 33.31           O  \nATOM      6  CG  LYS A   1      10.830 -14.909 -22.779  1.00 35.29           C  \nATOM      7  CD  LYS A   1      12.119 -14.631 -22.017  1.00 36.73           C  \nATOM      8  CE  LYS A   1      13.331 -14.660 -22.938  1.00 38.13           C  \nATOM      9  NZ  LYS A   1      14.595 -14.359 -22.201  1.00 36.68           N  \nATOM     10  N   PHE A   2     -23.704  37.726 -36.582  1.00 28.80           N  \nATOM     11  CA  PHE A   2     -23.064  38.808 -37.321  1.00 31.48           C  \nATOM     12  C   PHE A   2     -21.680  38.389 -37.803  1.00 29.02           C  \nATOM     13  CB  PHE A   2     -22.959  40.065 -36.452  1.00 28.28           C  \nATOM     14  O   PHE A   2     -21.239  38.807 -38.876  1.00 28.03           O  \nATOM     15  CG  PHE A   2     -24.211  40.899 -36.437  1.00 30.50           C  \nATOM     16  CD1 PHE A   2     -24.443  41.847 -37.426  1.00 27.36           C  \nATOM     17  CD2 PHE A   2     -25.157  40.736 -35.433  1.00 26.46           C  \nATOM     18  CE1 PHE A   2     -25.601  42.621 -37.416  1.00 20.80           C  \nATOM     19  CE2 PHE A   2     -26.316  41.505 -35.416  1.00 16.70           C  \nATOM     20  CZ  PHE A   2     -26.536  42.448 -36.407  1.00 26.06           C  \nTER      21      PHE A   2\nEND\n","pdb");
+	viewer_17963142000246449.setStyle({"resi": [1, 2]},{"cartoon": {"color": "#FF7D45"}});
+	viewer_17963142000246449.zoomTo();
+viewer_17963142000246449.render();
+});
+</script>

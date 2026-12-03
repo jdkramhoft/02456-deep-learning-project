@@ -1,0 +1,46 @@
+<div id="3dmolviewer_17963141602438395"  style="position: relative; width: 800px; height: 600px;">
+        <p id="3dmolwarning_17963141602438395" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+$3Dmolpromise = null;
+  $3Dmolpromise = loadScriptAsync('https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js');
+}
+
+var viewer_17963141602438395 = null;
+var warn = document.getElementById("3dmolwarning_17963141602438395");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+$3Dmolpromise.then(function() {
+viewer_17963141602438395 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17963141602438395"),{backgroundColor:"white"});
+viewer_17963141602438395.zoomTo();
+	viewer_17963141602438395.addModel("PARENT N/A\nATOM      1  N   ASN A   1     -86.303 133.137  16.581  1.00 25.27           N  \nATOM      2  CA  ASN A   1     -85.804 131.934  17.239  1.00 24.88           C  \nATOM      3  C   ASN A   1     -84.392 132.135  17.781  1.00 25.30           C  \nATOM      4  CB  ASN A   1     -85.839 130.743  16.279  1.00 25.38           C  \nATOM      5  O   ASN A   1     -83.933 131.368  18.629  1.00 25.37           O  \nATOM      6  CG  ASN A   1     -87.199 130.073  16.229  1.00 26.21           C  \nATOM      7  ND2 ASN A   1     -87.425 129.267  15.198  1.00 42.82           N  \nATOM      8  OD1 ASN A   1     -88.039 130.279  17.109  1.00 26.99           O  \nTER       9      ASN A   1\nEND\n","pdb");
+	viewer_17963141602438395.setStyle({"resi": [1]},{"cartoon": {"color": "#FF7D45"}});
+	viewer_17963141602438395.zoomTo();
+viewer_17963141602438395.render();
+});
+</script>
